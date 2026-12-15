@@ -1,0 +1,19 @@
+-- Data awal toko. Jalankan sekali setelah 01_skema.sql
+
+insert into public.store_settings (id, data) values (1, '{"whatsapp":"012345678910","email":"kerudungbyayu@gmail.com","instagram":"bergobyayu_","banks":[{"name":"BCA","number":"0000000000","holder":"Bergo by Ayu"},{"name":"BRI","number":"000000000000000","holder":"Bergo by Ayu"},{"name":"Mandiri","number":"0000000000000","holder":"Bergo by Ayu"}],"qris_image":"","ewallet":"DANA, OVO, GoPay, ShopeePay","cod":true,"couriers":[{"name":"JNE","active":true,"reguler":10000,"express":20000},{"name":"J&T","active":true,"reguler":10000,"express":20000},{"name":"SiCepat","active":true,"reguler":10000,"express":20000},{"name":"AnterAja","active":true,"reguler":10000,"express":20000},{"name":"Pos Indonesia","active":false,"reguler":10000,"express":20000}]}'::jsonb);
+
+insert into public.products (slug, name, category, price, material, description, image_url, images, stock, created_at) values
+  ('kerudung-bergo', 'Kerudung Bergo By Ayu', 'Kerudung Bergo', 45000, 'Rayon', 'Kerudung bergo praktis dengan desain simpel dan nyaman digunakan untuk aktivitas sehari-hari. Tersedia dalam pilihan warna yang cantik dan mudah dipadukan dengan berbagai outfit.', 'img/bergo-black.jpg', array[]::text[], 0, now() + interval '0 second'),
+  ('earrings-hijab', 'Earrings Hijab', 'Aksesoris', 10000, '', 'Earrings Hijab merupakan aksesoris khusus untuk mempercantik tampilan hijab dengan memberikan sentuhan manis dan elegan. Desain menarik yang cocok digunakan untuk acara formal maupun kegiatan sehari-hari.', 'img/earrings-hijab.jpg', array['img/earrings-hijab.jpg']::text[], 20, now() + interval '1 second'),
+  ('lace-headscarf', 'Lace Headscarf', 'Aksesoris', 20000, '', 'Lace Headscarf adalah tambahan detail renda yang memberikan kesan feminin, anggun, dan elegan. Cocok untuk kamu yang ingin tampil lebih cantik dengan sentuhan renda yang lembut dan tidak berlebihan.', 'img/lace-headscarf.jpg', array['img/lace-headscarf.jpg']::text[], 15, now() + interval '2 second'),
+  ('snap-clips-hijab', 'Snap Clips Hijab', 'Aksesoris', 15000, '', 'Snap Clips Hijab merupakan aksesoris berupa jepit kecil yang dapat digunakan untuk mempercantik sekaligus membantu merapikan tampilan hijab. Hiasan menarik sehingga membuat penampilan terlihat lebih rapi dan stylish.', 'img/snap-clips-hijab.jpg', array['img/snap-clips-hijab.jpg']::text[], 25, now() + interval '3 second');
+
+insert into public.product_variants (product_id, color_name, color_code, stock, description, images, sort_order)
+select p.id, v.* from public.products p, (values
+  ('Black', '#1D1B1F', 50, 'Warna hitam klasik yang memberikan kesan elegan, simpel, dan tidak lekang oleh waktu. Cocok untuk berbagai suasana dan mudah dipadukan dengan outfit apa pun.', array['img/bergo-black.jpg']::text[], 0),
+  ('Prafucino', '#8F7467', 50, 'Warna cokelat lembut dengan nuansa hangat yang memberikan kesan kalem dan natural. Pilihan tepat untuk tampilan manis, sederhana, dan tetap stylish.', array['img/bergo-prafucino.jpg']::text[], 1),
+  ('Navy', '#23264A', 50, 'Warna biru gelap yang memberikan kesan dewasa, elegan, dan berkelas. Cocok untuk kamu yang ingin tampil rapi dengan sentuhan warna yang tidak terlalu mencolok.', array['img/bergo-navy.jpg']::text[], 2),
+  ('Rose', '#C9A3AE', 50, 'Warna merah muda dengan kesan lembut dan feminin. Memberikan tampilan yang manis, fresh, dan anggun untuk menemani aktivitas sehari-hari.', array['img/bergo-rose.jpg']::text[], 3),
+  ('Cream', '#DCCFC8', 50, 'Warna krem yang lembut dan netral, memberikan kesan bersih, minimalis, dan elegan. Mudah dipadukan dengan berbagai warna pakaian untuk tampilan yang lebih effortless.', array['img/bergo-cream.jpg']::text[], 4)
+) as v (color_name, color_code, stock, description, images, sort_order)
+where p.slug = 'kerudung-bergo';
