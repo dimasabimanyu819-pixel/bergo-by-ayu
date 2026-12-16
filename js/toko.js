@@ -40,10 +40,10 @@
       title: 'Bergo by Ayu | Simple Style, Beautiful You', desc: 'Toko kerudung bergo rayon dan aksesoris hijab. Nyaman dipakai, banyak pilihan warna, mulai Rp10.000.',
       html: h`<section class="hero"><div class="wrap">
           ${S.user && h`<p style="margin:0 auto 14px;font-weight:600">Halo, ${S.user.full_name.split(' ')[0]}</p>`}
-          <h1 tabindex="-1">Simple Style, Beautiful You</h1>
+          <h1 tabindex="-1"><span>Simple Style,</span> <span>Beautiful You</span></h1>
           <p class="sub">Temukan bergo favoritmu dengan pilihan warna yang nyaman untuk menemani aktivitas sehari-hari.</p>
-          <div class="row"><a class="btn" href="#katalog">Belanja Sekarang</a>${bergo.length > 0 && h`<button class="lanjut" data-ke="pilih-warna">Pilih warna</button>`}</div></div>
-        ${pajang.length > 0 && h`<div class="galeri" tabindex="0" role="group" aria-label="Pilihan warna kerudung bergo">${pajang.map((x) => h`<a href="${tautan(x)}"><h2>${x.v.color_name}</h2><p>${rp(x.p.price)}</p><img src="${BA.fotoProduk(x.p, x.v)}" alt="Kerudung bergo warna ${x.v.color_name}"></a>`)}</div><div class="wrap panah"><button data-geser="-1" aria-label="Sebelumnya">${ic('kiri')}</button><button data-geser="1" aria-label="Berikutnya">${ic('kanan')}</button></div>`}</section>
+          <div class="row"><a class="btn" href="#katalog">Belanja Sekarang</a>${bergo.length > 0 && h`<button class="lanjut" data-ke="pilih-warna">Pilih warna</button>`}</div></div></section>
+        ${pajang.length > 0 && h`<section class="rak" aria-label="Galeri warna"><div class="galeri" tabindex="0" role="group" aria-label="Pilihan warna kerudung bergo">${pajang.map((x) => h`<a href="${tautan(x)}"><h2>${x.v.color_name}</h2><p>${rp(x.p.price)}</p><img src="${BA.fotoProduk(x.p, x.v)}" alt="Kerudung bergo warna ${x.v.color_name}"></a>`)}</div><div class="wrap panah"><button data-geser="-1" aria-label="Sebelumnya">${ic('kiri')}</button><button data-geser="1" aria-label="Berikutnya">${ic('kanan')}</button></div></section>`}
         <section class="sec"><div class="wrap"><div class="head"><h2>Dibuat untuk dipakai setiap hari.</h2></div><div class="bento">
           <div class="a"><div><h3>Bahan rayon yang nyaman</h3><p>Desain simpel dan praktis untuk menemani aktivitas sehari-hari.</p></div><img src="img/bergo-cream.jpg" alt="Kerudung bergo warna Cream" loading="lazy"></div>
           <div class="b"><span class="titik">${pajang.map((x) => h`<i style="--w:${BA.hex(x.v.color_code)}"></i>`)}</span><h3>${bergo.length} pilihan warna</h3><p>Mudah dipadukan dengan outfit apa pun.</p></div>
