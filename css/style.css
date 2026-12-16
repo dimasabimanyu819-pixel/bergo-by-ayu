@@ -8,7 +8,7 @@
   --bg:#FFFFFF; --abu:#F5F5F7; --tile:#F5F5F7; --ink:#1D1D1F; --line:#D8D8DD; --muted:#6A6A70;
   --ok:#1E6B3A; --ok-bg:#E5F3E9; --warn:#805200; --warn-bg:#FCF0D8; --err:#B3261E; --err-bg:#FBE9E8;
   --sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text',Inter,'Helvetica Neue',Arial,sans-serif; --serif:var(--sans);
-  --pad:clamp(18px,4vw,40px);
+  --pad:clamp(18px,4vw,40px); --lebar:1240px;
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -23,7 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px;border-radius:8px}
 [hidden]{display:none!important}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.wrap{max-width:var(--lebar);margin-inline:auto;padding-inline:var(--pad)}
 .sec{padding-block:clamp(56px,8vw,112px)}
 .muted{color:var(--muted)} .small{font-size:15px} .num{font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center} .between{justify-content:space-between}
@@ -74,7 +74,7 @@ button{cursor:pointer}
 .hero h1{font-size:clamp(44px,8vw,96px);line-height:1.02;letter-spacing:-.035em;max-width:11ch;margin-inline:auto}
 .hero .sub{font-size:clamp(19px,2vw,24px);line-height:1.4;color:var(--muted);margin:20px auto 26px;max-width:38ch}
 .hero .row{justify-content:center;gap:10px 22px}
-.galeri{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;text-align:left;padding:clamp(36px,5vw,64px) max(var(--pad),calc((100vw - 1240px)/2 + var(--pad))) 20px;scroll-padding-inline:max(var(--pad),calc((100vw - 1240px)/2 + var(--pad)))}
+.galeri{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;text-align:left;padding:clamp(36px,5vw,64px) max(var(--pad),calc((100vw - var(--lebar))/2 + var(--pad))) 20px;scroll-padding-inline:max(var(--pad),calc((100vw - var(--lebar))/2 + var(--pad)))}
 .galeri::-webkit-scrollbar{display:none}
 .galeri a{flex:none;width:min(76vw,372px);scroll-snap-align:start;border-radius:28px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .galeri a:hover{transform:scale(1.012)}
@@ -206,6 +206,27 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-family:var(--serif);f
 @keyframes naik{from{transform:translateY(12px);opacity:0}}
 dialog{border:0;border-radius:24px;padding:26px;max-width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff}dialog::backdrop{background:rgba(0,0,0,.42)}
 .muat{display:grid;place-items:center;gap:14px;min-height:46vh;color:var(--muted)}.spin{width:32px;height:32px}
+
+/* Desktop: header lebih besar, isi section lebih ringkas supaya muat satu layar */
+@media(min-width:881px){
+  :root{--lebar:1120px} html{scroll-padding-top:84px}
+  .top .wrap{height:80px} .logo img{height:60px}
+  .menu{gap:12px}.menu a{font-size:18px;padding:12px 14px} .tool{font-size:17px;height:48px;min-width:48px} .tool .ic{width:25px;height:25px}
+  .badge{top:3px;min-width:20px;height:20px;line-height:20px;border-radius:10px;font-size:13px}
+  #toast{top:94px} .dual aside{top:104px}
+  .sec{padding-block:clamp(40px,6.5vh,64px)} h2{font-size:36px} .head{margin-bottom:24px}
+  .hero{padding-top:clamp(28px,5vh,48px)} .hero h1{font-size:clamp(46px,5vw,64px);max-width:none} .hero .sub{font-size:19px;margin:12px auto 18px;max-width:none}
+  .galeri{gap:16px;padding-top:28px;padding-bottom:14px} .galeri a{width:252px;border-radius:22px} .galeri h2{font-size:21px;padding:16px 18px 0} .galeri p{font-size:15px;padding:0 18px 12px} .galeri img{aspect-ratio:auto;height:clamp(200px,32vh,290px)}
+  .panah{padding-bottom:clamp(24px,4vh,36px)}
+  .bento{gap:16px;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(380px,54vh,460px)} .bento>*{min-height:0;padding:24px 26px;border-radius:22px} .bento h3{font-size:23px} .bento p{font-size:15px;margin-top:4px}
+  .bento .a div{padding:22px 26px 16px} .bento .a img{min-height:0;height:0;object-position:50% 22%} .bento .b i{width:40px;height:40px} .bento .c b{font-size:42px}
+  .pilih .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px} .pilih img{aspect-ratio:auto;height:clamp(340px,54vh,460px);object-position:50% 20%;border-radius:22px}
+  .grid{gap:26px 18px} .card .foto{border-radius:18px} .card .foto img{aspect-ratio:auto;height:clamp(190px,28vh,250px);object-position:50% 14%} .card h3{margin-top:12px;font-size:17px} .card .harga{margin:1px 0 8px;font-size:15px}
+  .kat{gap:16px}.kat a{border-radius:22px}.kat div{padding:24px 20px 18px}.kat h3{font-size:26px}.kat p{font-size:15px;margin:3px auto 6px}.kat img{height:clamp(220px,34vh,290px);object-position:50% 20%}
+  .ajak p{font-size:17px;margin:10px auto 18px}
+  .potret{height:clamp(260px,44vh,380px);border-radius:22px} .cerita{font-size:23px;line-height:1.42;font-weight:500;letter-spacing:-.012em}
+  .detail{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px} .detail h1{font-size:36px} .detail .stack{font-size:16px} .detail .stack>*+*{margin-top:12px} .utama{aspect-ratio:auto;height:clamp(340px,54vh,470px);object-position:50% 20%;border-radius:22px}
+}
 
 /* ---------------------------- Panel admin --------------------------- */
 .adm .top,.adm .foot,.adm .dock{display:none}

@@ -77,7 +77,7 @@
   /* ---------- Tentang & Kontak ---------- */
   P.tentang = async () => ({
     title: 'Tentang Kami | Bergo by Ayu', desc: 'Kenalan dengan Bergo by Ayu, toko kerudung bergo dan aksesoris hijab.',
-    html: h`<section class="sec" style="padding-bottom:0"><div class="wrap"><h1 tabindex="-1" style="font-size:clamp(42px,7vw,84px);letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,52px)">Tentang Bergo by Ayu</h1><img class="potret" src="img/bergo-rose.jpg" alt="Kerudung bergo warna Rose"></div></section>
+    html: h`<section class="sec" style="padding-bottom:0"><div class="wrap"><h1 tabindex="-1" style="font-size:clamp(38px,4.6vw,60px);letter-spacing:-.03em;margin-bottom:28px">Tentang Bergo by Ayu</h1><img class="potret" src="img/bergo-rose.jpg" alt="Kerudung bergo warna Rose"></div></section>
       <section class="sec"><div class="wrap"><p class="cerita">${BA.DESKRIPSI}</p></div></section>
       <section class="ajak sec"><div class="wrap"><h2>Visi kami</h2><p>Menjadi pilihan pertama perempuan muslimah untuk kerudung yang praktis, nyaman, dan terjangkau, sehingga setiap orang bisa tampil anggun dengan gaya hijabnya sendiri.</p><div class="row"><a class="btn" href="#katalog">Lihat Katalog</a></div></div></section>`
   });
