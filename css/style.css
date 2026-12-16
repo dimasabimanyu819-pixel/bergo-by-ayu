@@ -210,14 +210,16 @@ dialog{border:0;border-radius:24px;padding:26px;max-width:min(440px,calc(100vw -
 /* Desktop: header lebih besar, isi section lebih ringkas supaya muat satu layar */
 @media(min-width:881px){
   :root{--lebar:1120px} html{scroll-padding-top:84px}
-  .top .wrap{height:80px} .logo img{height:60px}
-  .menu{gap:12px}.menu a{font-size:18px;padding:12px 14px} .tool{font-size:17px;height:48px;min-width:48px} .tool .ic{width:25px;height:25px}
+  .top .wrap{height:80px;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:12px} .logo img{height:60px}
+  .menu{gap:4px}.menu a{font-size:18px;padding:12px;white-space:nowrap} .tool{font-size:17px;height:48px;min-width:48px} .tool .ic{width:25px;height:25px}
   .badge{top:3px;min-width:20px;height:20px;line-height:20px;border-radius:10px;font-size:13px}
   #toast{top:94px} .dual aside{top:104px}
   .sec{padding-block:clamp(40px,6.5vh,64px)} h2{font-size:36px} .head{margin-bottom:24px}
-  .hero{padding-top:clamp(28px,5vh,48px)} .hero h1{font-size:clamp(46px,5vw,64px);max-width:none} .hero .sub{font-size:19px;margin:12px auto 18px;max-width:none}
-  .galeri{gap:16px;padding-top:28px;padding-bottom:14px} .galeri a{width:252px;border-radius:22px} .galeri h2{font-size:21px;padding:16px 18px 0} .galeri p{font-size:15px;padding:0 18px 12px} .galeri img{aspect-ratio:auto;height:clamp(200px,32vh,290px)}
-  .panah{padding-bottom:clamp(24px,4vh,36px)}
+  .hero{display:flex;flex-direction:column;min-height:min(calc(100vh - 81px),900px);min-height:min(calc(100svh - 81px),900px);padding-top:clamp(22px,5vh,52px)} .hero>.wrap{width:100%;max-width:1400px}
+  .hero h1{font-size:clamp(52px,min(6.7vw,11.6vh),112px);max-width:none;white-space:nowrap} .hero .sub{font-size:clamp(19px,1.75vw,26px);margin:clamp(8px,1.8vh,18px) auto clamp(14px,2.6vh,26px);max-width:none}
+  .hero .btn{min-height:52px;padding-inline:30px;font-size:18px} .hero .lanjut{font-size:20px}
+  .galeri{flex:1;gap:18px;padding-top:clamp(20px,4vh,40px);padding-bottom:14px} .galeri a{display:flex;flex-direction:column;width:clamp(260px,22vw,340px);border-radius:24px} .galeri h2{font-size:23px;padding:18px 20px 0} .galeri p{font-size:16px;padding:0 20px 14px} .galeri img{aspect-ratio:auto;flex:1 1 0;height:0;min-height:190px;object-position:50% 14%}
+  .hero>.panah{padding-bottom:clamp(14px,2.6vh,28px);max-width:var(--lebar)}
   .bento{gap:16px;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(380px,54vh,460px)} .bento>*{min-height:0;padding:24px 26px;border-radius:22px} .bento h3{font-size:23px} .bento p{font-size:15px;margin-top:4px}
   .bento .a div{padding:22px 26px 16px} .bento .a img{min-height:0;height:0;object-position:50% 22%} .bento .b i{width:40px;height:40px} .bento .c b{font-size:42px}
   .pilih .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px} .pilih img{aspect-ratio:auto;height:clamp(340px,54vh,460px);object-position:50% 20%;border-radius:22px}
@@ -226,6 +228,10 @@ dialog{border:0;border-radius:24px;padding:26px;max-width:min(440px,calc(100vw -
   .ajak p{font-size:17px;margin:10px auto 18px}
   .potret{height:clamp(260px,44vh,380px);border-radius:22px} .cerita{font-size:23px;line-height:1.42;font-weight:500;letter-spacing:-.012em}
   .detail{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:52px} .detail h1{font-size:36px} .detail .stack{font-size:16px} .detail .stack>*+*{margin-top:12px} .utama{aspect-ratio:auto;height:clamp(340px,54vh,470px);object-position:50% 20%;border-radius:22px}
+}
+
+@media(min-width:881px) and (max-width:1180px){
+  .top .wrap{grid-template-columns:auto 1fr auto;gap:12px} .menu{justify-content:center;gap:0} .menu a{font-size:16px;padding:12px 9px;white-space:nowrap} .tool{font-size:16px;padding:0 7px} .tools .hp:not(.tool){display:none} .logo img{height:54px}
 }
 
 /* ---------------------------- Panel admin --------------------------- */
